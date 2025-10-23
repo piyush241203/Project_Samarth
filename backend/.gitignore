@@ -1,0 +1,38 @@
+
+---
+
+## ⚫ `.gitignore`
+```gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+
+# Environment
+.env
+venv/
+ENV/
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Frontend build artifacts
+node_modules/
+dist/
+build/
+
+# Misc
+*.bak
+*.tmp

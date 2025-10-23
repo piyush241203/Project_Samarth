@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SamarthChat — Govt Scheme Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🇮🇳 SamarthChat</h1>
+    <p class="tagline">Your AI Assistant for Government Schemes</p>
+
+    <div class="chatbox" id="chatbox">
+      <div class="bot-msg">Hello! Ask me about any Indian government scheme.</div>
+    </div>
+
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your question..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    async function sendMessage() {
+      const input = document.getElementById("userInput");
+      const chatbox = document.getElementById("chatbox");
+
+      const userText = input.value.trim();
+      if (!userText) return;
+
+      chatbox.innerHTML += `<div class='user-msg'>${userText}</div>`;
+      input.value = "";
+
+      const responseDiv = document.createElement("div");
+      responseDiv.className = "bot-msg";
+      responseDiv.innerHTML = "Thinking...";
+      chatbox.appendChild(responseDiv);
+
+      const res = await fetch("http://127.0.0.1:5000/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query: userText }),
+      });
+
+      const data = await res.json();
+      chatbox.removeChild(responseDiv);
+
+      if (Array.isArray(data)) {
+        data.forEach((item) => {
+          chatbox.innerHTML += `
+            <div class='bot-msg'>
+              <strong>${item.scheme_name}</strong><br>
+              ${item.description}<br>
+              <small>Ministry: ${item.ministry} | Year: ${item.launch_year}</small>
+            </div>`;
+        });
+      } else {
+        chatbox.innerHTML += `<div class='bot-msg'>${data.response || "No response found."}</div>`;
+      }
+
+      chatbox.scrollTop = chatbox.scrollHeight;
+    }
+  </script>
+</body>
+</html>
